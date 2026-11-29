@@ -7,6 +7,14 @@ A full-stack food delivery web application developed as an assignment project us
 - **Backend:** Python 3.10+, Django 5, Django REST Framework, SimpleJWT, django-filter, WhiteNoise, SQLite / PostgreSQL
 - **Frontend:** Vue 3 (Composition API), Vite, Pinia, Vue Router 4, Axios, Tailwind CSS
 
+## Architecture
+
+A Vue 3 single-page app (Vercel) calls a Django REST Framework API (Render) over JWT-authenticated HTTPS; the API persists restaurants, menus, carts, coupons and orders in PostgreSQL (Supabase) and serves interactive OpenAPI docs.
+
+- **Live demo:** [zomato-clone-eight-mu.vercel.app](https://zomato-clone-eight-mu.vercel.app/) · **API docs:** [zomato-clone-phbn.onrender.com/api/docs/](https://zomato-clone-phbn.onrender.com/api/docs/) (free Render instance; first request after idle can take ~50 s)
+- **Highlights:** single-restaurant cart rule, coupon engine, order-status tracking, Django admin for catalog management, 19 API tests run in CI on every push
+- **Production settings:** `DEBUG` defaults to off, `SECRET_KEY` is required when `DEBUG=False`, HTTPS/secure cookies are enforced, and the Render hostname is added to `ALLOWED_HOSTS` automatically
+
 ---
 
 ## Setup Instructions
@@ -30,11 +38,11 @@ source venv/bin/activate
 # Install dependencies
 pip install -r requirements.txt
 
-# Create .env file in backend folder for database 
+# Create backend/.env (template: backend/.env.example)
 DATABASE_URL=postgresql://postgres:password@host:5432/postgres?sslmode=require
 DEBUG=True
-SECRET_KEY=django-insecure-change-this-in-production-long-secure-key-50-characters
-ALLOWED_HOSTS=localhost,127.0.0.1,*
+SECRET_KEY=   # required when DEBUG=False; python -c "import secrets; print(secrets.token_urlsafe(50))"
+ALLOWED_HOSTS=localhost,127.0.0.1   # never use * in production
 CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 
 # Run database migrations
